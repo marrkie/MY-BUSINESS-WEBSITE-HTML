@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> Mark's Warm Crumbs & Coffee</title>
+    <meta name="description" content="Freshly baked bread and comforting teas. Welcome to Mark's Warm Crumbs & Tea!">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <a class="brand" href="#top">
+                <img src="logo.jpg" alt="Warm Crumbs & Tea">
+                <b>Mark's Warm Crumbs & Coffee</b>
+            </a>
+            <nav>
+
+                <a class="btn" href="#products">Products</a>
+                <a class="btn" href="#about">About</a>
+                <a class="btn" href="#contact">Contact</a>
+                <a class="btn" href="javascript:void(0)" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</a>
+                <a class="btn" href="account.html">Account Info</a>
+                <a class="btn" href="javascript:void(0)" onclick="confirmLogout()">Log Out</a>
+
+
+
+                <script>
+                    function confirmLogout() {
+                        const confirmAction = confirm("Are you sure you want to log out?");
+                        if (confirmAction) {
+                            alert("You have been logged out successfully.");
+
+                            localStorage.removeItem("loggedInUser");
+
+                            window.location.href = "welcome.html";
+                        }
+                    }
+                </script>
+
+
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title" class="hero-title">
+                ☕ Welcome to <span>Mark's Warm Crumbs & Coffee!!</span> 🍞🍵
+            </h1>
+            <p class="hero-message">
+                🌸 Welcome to <strong>Warm Crumbs & Tea!</strong> 🌸<br> Every loaf is baked with <span class="highlight">love</span>,<br> and every cup of tea is brewed to bring you <span class="highlight">comfort</span>.<br> Take a moment to explore
+                our menu and let us serve you the
+                <span class="highlight">warmth and calm</span> you deserve.
+            </p>
+            <div class="cta">
+                <a class="btn" href="#products">Shop Now</a>
+                <a class="btn" href="#contact">Visit Us</a>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- BESTSELLERS -->
+    <h2 id="products">Our Bestsellers</h2>
+    <div class="grid" id="bestsellers">
+        <article class="card" data-category="bread">
+            <img src="BREAD-TUNA-MELT-500x500.png" alt="Tuna Melt Bread">
+            <div class="pad">
+                <h3 class="title">Tuna Melt Bread</h3>
+                <p class="meta">Savory tuna and melted cheese goodness.</p>
+                <div class="row">
+                    <span class="price">₱85</span>
+                    <button class="add" onclick="addToCart('Tuna Melt Bread',85)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="coffee">
+            <img src="Mocha Iced Coffee.jpg" alt="Mocha Iced Coffee">
+            <div class="pad">
+                <h3 class="title">Mocha Iced Coffee</h3>
+                <p class="meta">Rich chocolate and bold coffee blend.</p>
+                <div class="row">
+                    <span class="price">₱130</span>
+                    <button class="add" onclick="addToCart('Mocha Iced Coffee',130)">Add</button>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <!-- PRODUCT TABS -->
+    <h2>Explore Our Menu</h2>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterProducts('all')">All</button>
+        <button class="tab-btn" onclick="filterProducts('coffee')">Iced Coffee</button>
+        <button class="tab-btn" onclick="filterProducts('bread')">Bread</button>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid" id="product-grid">
+
+        <!-- Bread Items -->
+        <article class="card" data-category="bread">
+            <img src="CAKE-FLOSS-ROLL-1-500x500.png" alt="Floss Roll Bread">
+            <div class="pad">
+                <h3 class="title">Floss Roll Bread</h3>
+                <p class="meta">Soft roll topped with savory pork floss.</p>
+                <div class="row">
+                    <span class="price">₱95</span>
+                    <button class="add" onclick="addToCart('Floss Roll Bread',95)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="bread">
+            <img src="BREAD-CHEESE-GARLIC.png" alt="Cheese Garlic Bread">
+            <div class="pad">
+                <h3 class="title">Cheese Garlic Bread</h3>
+                <p class="meta">Cheesy, buttery, and full of garlic aroma.</p>
+                <div class="row">
+                    <span class="price">₱80</span>
+                    <button class="add" onclick="addToCart('Cheese Garlic Bread',80)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="bread">
+            <img src="Chocolate Babka.jpg" alt="Chocolate Babka">
+            <div class="pad">
+                <h3 class="title">Chocolate Babka</h3>
+                <p class="meta">Rich chocolate swirl loaf, perfectly moist.</p>
+                <div class="row">
+                    <span class="price">₱120</span>
+                    <button class="add" onclick="addToCart('Chocolate Babka',120)">Add</button>
+                </div>
+            </div>
+        </article>
+
+
+
+
+        <article class="card" data-category="bread">
+            <img src="dirtey loof.jpg" alt="Dirtey loaf">
+            <div class="pad">
+                <h3 class="title">Dirtey loaf</h3>
+                <p class="meta">Rich chocolate swirl loaf, perfectly moist.</p>
+                <div class="row">
+                    <span class="price">₱145</span>
+                    <button class="add" onclick="addToCart('Dirtey loaf',145)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="bread">
+            <img src="almond bread.jpg" alt="Almond Bread">
+            <div class="pad">
+                <h3 class="title">Almond Bread</h3>
+                <p class="meta">Crispy bread coated with sliced almonds.</p>
+                <div class="row">
+                    <span class="price">₱90</span>
+                    <button class="add" onclick="addToCart('Almond Bread',90)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="bread">
+            <img src="BREAD-CORNDOG-500x500.png" alt="Corn Dog Bread">
+            <div class="pad">
+                <h3 class="title">Corn Dog Bread</h3>
+                <p class="meta">Sweet bread stuffed with sausage and cheese.</p>
+                <div class="row">
+                    <span class="price">₱85</span>
+                    <button class="add" onclick="addToCart('Corn Dog Bread',85)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="bread">
+            <img src="BREAD-24K-500x500.png" alt="24K Bread">
+            <div class="pad">
+                <h3 class="title">24K Bread</h3>
+                <p class="meta">Golden cheese-topped bread, rich and creamy.</p>
+                <div class="row">
+                    <span class="price">₱100</span>
+                    <button class="add" onclick="addToCart('24K Bread',100)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Iced Coffee -->
+        <article class="card" data-category="coffee">
+            <img src="Classic Iced Coffee.jpg" alt="Classic Iced Coffee">
+            <div class="pad">
+                <h3 class="title">Classic Iced Coffee</h3>
+                <p class="meta">Smooth, strong, and perfectly chilled.</p>
+                <div class="row">
+                    <span class="price">₱120</span>
+                    <button class="add" onclick="addToCart('Classic Iced Coffee',120)">Add</button>
+                </div>
+            </div>
+        </article>
+
+
+
+
+        <article class="card" data-category="coffee">
+            <img src="ice Caramel Latte.jpg" alt="Iced Caramel Latte">
+            <div class="pad">
+                <h3 class="title">Iced Caramel Latte</h3>
+                <p class="meta">Sweet caramel and creamy espresso harmony.</p>
+                <div class="row">
+                    <span class="price">₱140</span>
+                    <button class="add" onclick="addToCart('Iced Caramel Latte',140)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="coffee">
+            <img src="Iced Coconut Coffee.jpg" alt="Iced Coconut Coffee">
+            <div class="pad">
+                <h3 class="title">Iced Coconut Coffee</h3>
+                <p class="meta">Fresh brewed Vietnamese coffee topped with icy hills of sweet and frothy coconut slush. Is your mouth watering because mine is? Ice-blended Vietnamese coconut coffee is much more than just a caffeine rush, it’s a nice pick me up best eaten
+                    for any time of the day..</p>
+                <div class="row">
+                    <span class="price">₱150</span>
+                    <button class="add" onclick="addToCart('Iced Coconut Coffee',150)">Add</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="card" data-category="coffee">
+            <img src="Iced Coffee Float.jpg" alt="Iced Coffee Float">
+            <div class="pad">
+                <h3 class="title">Iced Coffee Float</h3>
+                <p class="meta">A major upgrade from your usual iced coffee, chocolate syrup and vanilla ice cream make these sweet.</p>
+                <div class="row">
+                    <span class="price">₱130</span>
+                    <button class="add" onclick="addToCart('Iced Coffee Float',130)">Add</button>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="card" data-category="coffee">
+            <img src="Mocha Iced Coffee.jpg" alt="Mocha Iced Coffee">
+            <div class="pad">
+                <h3 class="title">Mocha Iced Coffee</h3>
+                <p class="meta">Smooth, strong, and perfectly chilled.</p>
+                <div class="row">
+                    <span class="price">₱135</span>
+                    <button class="add" onclick="addToCart('Mocha Iced Coffee',135)">Add</button>
+                </div>
+            </div>
+        </article>
+
+
+
+
+        <article class="card" data-category="coffee">
+            <img src="Vietnamese Iced Coffee.jpg" alt="Vietnamese Iced Coffee">
+            <div class="pad">
+                <h3 class="title">Vietnamese Iced Coffee</h3>
+                <p class="meta">A strong Vietnamese iced coffee recipe with sweetened condensed milk — chilled for an unbeatable....</p>
+                <div class="row">
+                    <span class="price">₱120</span>
+                    <button class="add" onclick="addToCart('Vietnamese Iced Coffee',120)">Add</button>
+                </div>
+            </div>
+        </article>
+
+
+
+
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <h2>About Us ☕🍞</h2>
+        <p class="about-story">
+            <strong>Our Story:</strong> Warm Crumbs & Tea is a cozy spot where fresh bread meets soothing tea.
+        </p>
+        <ul class="about-list">
+            <li>🥐 Fresh, high-quality ingredients</li>
+            <li>🌿 Locally sourced and sustainable</li>
+            <li>🍞 Oven-fresh breads and pastries, baked daily</li>
+            <li>🍵 A wide variety of calming teas and refreshing blends</li>
+            <li>💛 Made with love, served with warmth</li>
+        </ul>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2>Contact Us 📞</h2>
+        <div class="contact-info">
+            <p>Email: <a href="mailto:@warmcrumbsandtea.com">@warmcrumbsandtea.com</a></p>
+            <p>Phone: <a href="tel:+639672371485">+63 967 237 1485</a></p>
+            <p>Find us: <a href="https://www.google.com/maps/search/coffee+shop+near+me" target="_blank">View on Map</a></p>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="foot">
+            <div> 🍞Warm Crumbs & Tea🍵</div>
+            <div><a href="#top">Back to top ↑</a></div>
+        </div>
+    </footer>
+
+    <!-- CART BOX -->
+    <div id="cart-box">
+        <h3>Your Cart</h3>
+        <div id="cart-items">
+            <p>No items yet.</p>
+        </div>
+        <p id="cart-total"><b>Total: ₱0</b></p>
+        <button class="checkout" onclick="openConfirm()">Checkout</button>
+    </div>
+
+    <!-- ✅ CHECKOUT POPUP -->
+    <div id="overlay" style="display:none;">
+        <div id="popup">
+            <h3>Confirm Your Order 🛍️</h3>
+
+            <ul id="popup-items"></ul>
+            <p id="popup-total"></p>
+
+            <form id="checkout-form">
+                <label>
+        Full Name:
+        <input type="text" id="cust-name" placeholder="Enter your full name" required>
+      </label>
+
+                <label>
+        Delivery Address:
+        <textarea id="cust-address" placeholder="Complete delivery address" required></textarea>
+      </label>
+
+                <label>
+        Phone Number:
+        <input type="tel" id="cust-phone" placeholder="09XXXXXXXXX" pattern="^09[0-9]{9}$" required>
+      </label>
+
+                <label>
+        Payment Method:
+        <select id="payment-method" onchange="togglePaymentDetails()">
+          <option value="cod">Cash on Delivery</option>
+          <option value="gcash">GCash</option>
+        </select>
+      </label>
+
+                <div id="gcash-details" style="display:none;">
+                    <label>
+          GCash Number:
+          <input type="tel" id="gcash-number" placeholder="09XXXXXXXXX">
+        </label>
+                    <label>
+          Reference Number:
+          <input type="text" id="gcash-ref" placeholder="Enter GCash ref number">
+        </label>
+                </div>
+            </form>
+
+            <div class="popup-buttons">
+                <button class="yes-btn" onclick="confirmCheckout()">Place Order</button>
+                <button class="no-btn" onclick="closeConfirm(true)">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        // ✅ Add item to cart
+        function addToCart(name, price) {
+            const loggedIn = JSON.parse(localStorage.getItem("loggedInUser"));
+            if (!loggedIn) {
+                alert("⚠️ Please log in first!");
+                return;
+            }
+
+            const cartKey = `${loggedIn.username}_cart`;
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+            // Check if item already exists in cart
+            const itemIndex = cart.findIndex(i => i.name === name);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += 1;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    qty: 1
+                });
+            }
+
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            updateCartUI();
+            showToast(`✅ ${name} added to cart!`, "add");
+        }
+
+        // ✅ Remove item from cart
+        function removeFromCart(index) {
+            const loggedIn = JSON.parse(localStorage.getItem("loggedInUser"));
+            if (!loggedIn) return;
+
+            const cartKey = `${loggedIn.username}_cart`;
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+            const removed = cart.splice(index, 1)[0];
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+
+            updateCartUI();
+            showToast(`❌ ${removed.name} removed.`, "remove");
+        }
+
+        // ✅ Update cart display
+        function updateCartUI() {
+            const loggedIn = JSON.parse(localStorage.getItem("loggedInUser"));
+            const cartKey = loggedIn ? `${loggedIn.username}_cart` : "cart";
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+            const cartItems = document.getElementById("cart-items");
+            const cartTotal = document.getElementById("cart-total");
+            const cartCount = document.getElementById("cart-count");
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>No items yet.</p>";
+                cartTotal.innerHTML = "<b>Total: ₱0</b>";
+                cartCount.textContent = "0";
+                return;
+            }
+
+            cartItems.innerHTML = cart.map((i, idx) =>
+                `<p><button class="remove-btn" onclick="removeFromCart(${idx})">❌</button> ${i.name} × ${i.qty} — ₱${(i.price*i.qty).toFixed(2)}</p>`
+            ).join("");
+
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            cartTotal.innerHTML = `<b>Total: ₱${total.toFixed(2)}</b>`;
+            cartCount.textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+        }
+
+        // ✅ Toggle cart visibility
+        function toggleCart() {
+            const cartBox = document.getElementById("cart-box");
+            cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+        }
+
+        // ✅ Open checkout popup
+        function openConfirm() {
+            const loggedIn = JSON.parse(localStorage.getItem("loggedInUser"));
+            if (!loggedIn) {
+                alert("⚠️ Please log in first!");
+                return;
+            }
+
+            const cartKey = `${loggedIn.username}_cart`;
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+            if (cart.length === 0) {
+                showToast("⚠️ Your cart is empty.", "remove");
+                return;
+            }
+
+            const overlay = document.getElementById("overlay");
+            const itemsList = document.getElementById("popup-items");
+            const totalText = document.getElementById("popup-total");
+
+            itemsList.innerHTML = cart.map(i => `<li>${i.name} × ${i.qty} — ₱${(i.price*i.qty).toFixed(2)}</li>`).join("");
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            totalText.innerHTML = `<b>Total: ₱${total.toFixed(2)}</b>`;
+            overlay.style.display = "flex";
+        }
+
+        // ✅ Close checkout popup
+        function closeConfirm(clear = false) {
+            document.getElementById("overlay").style.display = "none";
+            if (clear) document.getElementById('checkout-form').reset();
+            document.getElementById("gcash-details").style.display = "none";
+        }
+
+        // ✅ Checkout and save history
+        function confirmCheckout() {
+            const name = document.getElementById("cust-name").value.trim();
+            const address = document.getElementById("cust-address").value.trim();
+            const phone = document.getElementById("cust-phone").value.trim();
+            const payment = document.getElementById("payment-method").value;
+            const gcashNumber = document.getElementById("gcash-number").value.trim();
+            const gcashRef = document.getElementById("gcash-ref").value.trim();
+
+            if (!name || !address || !phone) {
+                alert("⚠️ Please fill all fields.");
+                return;
+            }
+            if (payment === "gcash" && (!gcashNumber || !gcashRef)) {
+                alert("⚠️ Complete your GCash details.");
+                return;
+            }
+
+            const loggedIn = JSON.parse(localStorage.getItem("loggedInUser"));
+            if (!loggedIn) {
+                alert("⚠️ Please log in first!");
+                return;
+            }
+
+            const cartKey = `${loggedIn.username}_cart`;
+            cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+            if (cart.length === 0) {
+                alert("🛒 Cart is empty!");
+                return;
+            }
+
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            const order = {
+                date: new Date().toLocaleString(),
+                name,
+                address,
+                phone,
+                payment: payment === "cod" ? "Cash on Delivery" : "GCash",
+                gcashNumber: payment === "gcash" ? gcashNumber : "",
+                gcashRef: payment === "gcash" ? gcashRef : "",
+                items: cart.map(i => ({
+                    name: i.name,
+                    qty: i.qty,
+                    price: i.price
+                })),
+                total
+            };
+
+            // Save to user's history
+            const userHistoryKey = `${loggedIn.username}_history`;
+            const history = JSON.parse(localStorage.getItem(userHistoryKey)) || [];
+            history.push(order);
+            localStorage.setItem(userHistoryKey, JSON.stringify(history));
+
+            // Save globally for admin
+            const allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+            allOrders.push(order);
+            localStorage.setItem("orders", JSON.stringify(allOrders));
+
+            // Clear cart
+            localStorage.removeItem(cartKey);
+            cart = [];
+            updateCartUI();
+            closeConfirm(true);
+
+            showToast(`✅ Order placed! Total: ₱${total.toFixed(2)}`, "checkout");
+            window.location.href = "account.html";
+        }
+
+        // ✅ Toggle GCash fields
+        function togglePaymentDetails() {
+            const method = document.getElementById("payment-method").value;
+            document.getElementById("gcash-details").style.display = method === "gcash" ? "block" : "none";
+        }
+
+        // ✅ Toast messages
+        function showToast(msg, type) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.className = `show toast-${type}`;
+            setTimeout(() => {
+                t.className = "";
+            }, 3000);
+        }
+
+        // ✅ Filter products
+        function filterProducts(cat, event) {
+            const cards = document.querySelectorAll("#product-grid .card");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (event) event.target.classList.add("active");
+            cards.forEach(c => {
+                c.style.display = (cat === 'all' || c.dataset.category === cat) ? 'flex' : 'none';
+            });
+        }
+
+        // ✅ Initialize cart UI on page load
+        document.addEventListener("DOMContentLoaded", updateCartUI);
+    </script>
+
+
+
+    <style>
+        /* ✅ Popup styling */
+        
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        #popup {
+            background: #fff;
+            padding: 25px;
+            border-radius: 14px;
+            width: 350px;
+            max-height: 90vh;
+            overflow-y: auto;
+            color: #333;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        #popup h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #663300;
+        }
+        
+        #popup ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        #popup p {
+            font-weight: bold;
+            text-align: right;
+            color: #663300;
+        }
+        
+        #popup label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        #popup input,
+        #popup textarea,
+        #popup select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+            font-family: inherit;
+        }
+        
+        .popup-buttons {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .yes-btn,
+        .no-btn {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .yes-btn {
+            background: #663300;
+            color: #fff;
+        }
+        
+        .yes-btn:hover {
+            background: #996633;
+        }
+        
+        .no-btn {
+            background: #ddd;
+        }
+        
+        .no-btn:hover {
+            background: #bbb;
+        }
+    </style>
+
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
